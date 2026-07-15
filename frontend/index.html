@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Road Alert - Rain Complaint System</title>
+
+    <link rel="stylesheet" href="style.css?v=20260705-1">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="hero">
+
+        <nav class="navbar">
+            <div class="logo">Road Alert</div>
+
+            <div class="nav-badge">
+                AWS Smart Complaint System
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <h1>Report Road Problems After Rains</h1>
+
+            <p>
+                Report potholes, garbage, traffic and street light
+                issues with location details and image proof.
+            </p>
+
+            <div class="hero-actions">
+                <a
+                    href="#complaintForm"
+                    class="primary-link"
+                >
+                    Register Complaint
+                </a>
+
+                <a
+                    href="#dashboard"
+                    class="secondary-link"
+                >
+                    View Dashboard
+                </a>
+
+                <a
+                    href="#trackComplaint"
+                    class="secondary-link"
+                >
+                    Track Complaint
+                </a>
+            </div>
+        </div>
+
+    </header>
+
+
+    <!-- Complaint statistics -->
+    <section id="dashboard" class="dashboard">
+
+        <div class="dashboard-title">
+            <h2>Live Complaint Dashboard</h2>
+
+            <p>
+                Complaint statistics from records stored in
+                Amazon RDS MySQL.
+            </p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card total">
+                <div class="stat-icon">📊</div>
+                <h3 id="totalCount">0</h3>
+                <p>Total Complaints</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🗑️</div>
+                <h3 id="garbageCount">0</h3>
+                <p>Garbage on roads</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🕳️</div>
+                <h3 id="potholeCount">0</h3>
+                <p>Potholes</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚦</div>
+                <h3 id="trafficCount">0</h3>
+                <p>Traffic</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💡</div>
+                <h3 id="streetlightCount">0</h3>
+                <p>Street light problems</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Main content -->
+    <main class="container">
+
+        <!-- Complaint registration form -->
+        <section class="form-section">
+
+            <div class="card glass-card">
+
+                <div class="card-heading">
+                    <h2>Register Complaint</h2>
+
+                    <p>
+                        Fill in the details and upload a clear image
+                        of the road problem.
+                    </p>
+                </div>
+
+                <form id="complaintForm">
+
+                    <div class="grid-2">
+
+                        <div>
+                            <label for="full_name">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="full_name"
+                                placeholder="Enter your full name"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="Enter phone number"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email address"
+                    >
+
+
+                    <label for="complaint_type">
+                        Complaint Type
+                    </label>
+
+                    <select id="complaint_type" required>
+                        <option value="">
+                            Select complaint type
+                        </option>
+
+                        <option value="Garbage on roads">
+                            Garbage on roads
+                        </option>
+
+                        <option value="Potholes">
+                            Potholes
+                        </option>
+
+                        <option value="Traffic">
+                            Traffic
+                        </option>
+
+                        <option value="Street light problems">
+                            Street light problems
+                        </option>
+                    </select>
+
+
+                    <label for="location">
+                        Problem Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Example: Shirpur main road near bus stand"
+                        required
+                    >
+
+
+                    <label for="description">
+                        Problem Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Explain the road problem clearly"
+                        required
+                    ></textarea>
+
+
+                    <label for="complaint_image">
+                        Upload Image
+                    </label>
+
+                    <div class="upload-box">
+
+                        <input
+                            type="file"
+                            id="complaint_image"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <p>
+                            Upload a JPG, PNG or WebP image.
+                            Maximum size: 2 MB.
+                        </p>
+
+                    </div>
+
+
+                    <img
+                        id="imagePreview"
+                        class="preview-image"
+                        style="display: none;"
+                        alt="Selected complaint preview"
+                    >
+
+
+                    <button
+                        type="submit"
+                        id="submitBtn"
+                    >
+                        Submit Complaint
+                    </button>
+
+                </form>
+
+                <p id="message"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Latest complaints -->
+        <section class="complaints-section">
+
+            <div class="card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Latest Complaints</h2>
+
+                        <p>
+                            Click Open Details to view the full
+                            problem information and image.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="refresh-btn"
+                        onclick="loadComplaints()"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="complaintsList"
+                    class="complaints-list"
+                >
+                    <p>Loading complaints...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Complaint tracking section -->
+    <section
+        id="trackComplaint"
+        class="tracking-section"
+    >
+
+        <div class="tracking-card">
+
+            <div class="tracking-heading">
+
+                <span class="tracking-label">
+                    Complaint Tracking
+                </span>
+
+                <h2>Track Your Complaint</h2>
+
+                <p>
+                    Enter the tracking ID received after submitting
+                    your complaint.
+                </p>
+
+            </div>
+
+
+            <div class="tracking-form">
+
+                <input
+                    type="text"
+                    id="trackingIdInput"
+                    placeholder="Example: ROAD-2026-000011"
+                >
+
+                <button
+                    type="button"
+                    onclick="trackComplaint()"
+                >
+                    Track Complaint
+                </button>
+
+            </div>
+
+
+            <p id="trackingMessage"></p>
+
+
+            <div
+                id="trackingResult"
+                class="tracking-result"
+                style="display: none;"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Complaint details modal -->
+    <div
+        id="detailsModal"
+        class="modal"
+    >
+
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+            <div id="modalBody">
+                <!-- Complaint details will appear here -->
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            Built using AWS S3, API Gateway, Lambda, RDS and
+            EventBridge by Yadnesh Patil
+        </p>
+    </footer>
+
+
+    <script src="script.js?v=20260704-1"></script>
+
+</body>
+</html>

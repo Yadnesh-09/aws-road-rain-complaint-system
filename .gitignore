@@ -1,0 +1,10 @@
+﻿.env
+.env.*
+*.pem
+*.key
+*.zip
+__pycache__/
+*.pyc
+.vscode/
+**/package/
+secrets.json

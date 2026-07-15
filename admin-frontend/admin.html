@@ -1,0 +1,1533 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Road Alert Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #eef4ff;
+            color: #0f172a;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* Header */
+
+        .header {
+            padding: 22px 30px;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+        }
+
+        .header-inner {
+            max-width: 1300px;
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .header p {
+            margin: 7px 0 0;
+            color: #dbeafe;
+        }
+
+        .citizen-link {
+            display: inline-block;
+            padding: 11px 17px;
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 10px;
+
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Main container */
+
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            margin-bottom: 24px;
+            padding: 24px;
+
+            border-radius: 18px;
+            background: white;
+
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+        }
+
+        /* Login section */
+
+        .login-card {
+            display: flex;
+            align-items: end;
+            gap: 15px;
+        }
+
+        .login-field {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+
+            color: #334155;
+            font-weight: 700;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+
+            background: white;
+            color: #0f172a;
+
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .primary-btn {
+            padding: 12px 20px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #2563eb;
+            color: white;
+
+            font-weight: 700;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .secondary-btn {
+            padding: 11px 17px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #0f172a;
+            color: white;
+
+            font-weight: 700;
+        }
+
+        .danger-btn {
+            padding: 11px 17px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #dc2626;
+            color: white;
+
+            font-weight: 700;
+        }
+
+        #message {
+            margin-top: 14px;
+            font-weight: 700;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+        /* Statistics */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            padding: 21px;
+
+            border: 1px solid #dbeafe;
+            border-radius: 16px;
+
+            background: white;
+
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+        }
+
+        .stat-card span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .stat-card h2 {
+            margin: 9px 0 0;
+
+            color: #1d4ed8;
+            font-size: 32px;
+        }
+
+        .stat-card.total {
+            border: none;
+            background: linear-gradient(135deg, #2563eb, #0f172a);
+            color: white;
+        }
+
+        .stat-card.total span,
+        .stat-card.total h2 {
+            color: white;
+        }
+
+        /* Toolbar */
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 1fr 190px 190px auto;
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .toolbar input,
+        .toolbar select {
+            margin: 0;
+        }
+
+        /* Table */
+
+        .table-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+
+            margin-bottom: 18px;
+        }
+
+        .table-heading h2 {
+            margin: 0;
+            color: #1d4ed8;
+        }
+
+        .table-heading p {
+            margin: 6px 0 0;
+            color: #64748b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 13px 12px;
+
+            border-bottom: 1px solid #e2e8f0;
+
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e3a8a;
+
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: #334155;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: #f8fbff;
+        }
+
+        .tracking-id {
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .status-open {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-verified {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .status-in-progress {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .status-resolved {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .priority-low {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .priority-medium {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .priority-high {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .priority-critical {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .edit-btn {
+            padding: 8px 13px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: #facc15;
+            color: #111827;
+
+            font-weight: 700;
+        }
+
+        .image-link {
+            color: #2563eb;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .empty-state {
+            padding: 35px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        /* Modal */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+
+            padding: 25px 15px;
+
+            overflow-y: auto;
+
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            position: relative;
+
+            max-width: 760px;
+            margin: auto;
+            padding: 28px;
+
+            border-radius: 18px;
+            background: white;
+
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-content h2 {
+            margin: 0 0 5px;
+            color: #1d4ed8;
+        }
+
+        .modal-subtitle {
+            margin: 0 0 22px;
+            color: #64748b;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 15px;
+
+            width: 38px;
+            height: 38px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: #ef4444;
+            color: white;
+
+            font-size: 21px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .complaint-info {
+            margin-bottom: 20px;
+            padding: 16px;
+
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+
+            background: #f8fbff;
+        }
+
+        .complaint-info p {
+            margin: 7px 0;
+            line-height: 1.5;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        @media (max-width: 950px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header-inner,
+            .login-card,
+            .table-heading {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .stats-grid,
+            .toolbar,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .primary-btn,
+            .secondary-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div>
+            <h1>&#128679; Road Alert Admin Dashboard</h1>
+            <p>Verify, assign and resolve citizen road complaints.</p>
+        </div>
+
+        <a
+            class="citizen-link"
+            href="/index.html"
+            target="_blank"
+            rel="noopener"
+        >
+            Open Citizen Website
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Admin key -->
+
+    <section class="card">
+        <div class="login-card">
+            <div class="login-field">
+                <label for="adminKey">Admin API Key</label>
+
+                <input
+                    type="password"
+                    id="adminKey"
+                    placeholder="Enter the admin API key"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button
+                type="button"
+                class="primary-btn"
+                onclick="connectAdmin()"
+            >
+                Connect Dashboard
+            </button>
+
+            <button
+                type="button"
+                class="danger-btn"
+                onclick="logoutAdmin()"
+            >
+                Clear Key
+            </button>
+        </div>
+
+        <div id="message"></div>
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats-grid">
+        <div class="stat-card total">
+            <span>Total complaints</span>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Open</span>
+            <h2 id="openCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>In progress</span>
+            <h2 id="inProgressCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Resolved</span>
+            <h2 id="resolvedCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Critical</span>
+            <h2 id="criticalCount">0</h2>
+        </div>
+    </section>
+
+    <!-- Complaints table -->
+
+    <section class="card">
+        <div class="table-heading">
+            <div>
+                <h2>Citizen Complaints</h2>
+                <p>Review and update registered road complaints.</p>
+            </div>
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="loadComplaints()"
+            >
+                &#8635; Refresh
+            </button>
+        </div>
+
+        <div class="toolbar">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search tracking ID, location or type"
+                oninput="applyFilters()"
+            >
+
+            <select
+                id="statusFilter"
+                onchange="applyFilters()"
+            >
+                <option value="">All statuses</option>
+                <option value="OPEN">Open</option>
+                <option value="VERIFIED">Verified</option>
+                <option value="IN_PROGRESS">In progress</option>
+                <option value="RESOLVED">Resolved</option>
+                <option value="REJECTED">Rejected</option>
+            </select>
+
+            <select
+                id="priorityFilter"
+                onchange="applyFilters()"
+            >
+                <option value="">All priorities</option>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HIGH">High</option>
+                <option value="CRITICAL">Critical</option>
+            </select>
+
+            <button
+                type="button"
+                class="primary-btn"
+                onclick="clearFilters()"
+            >
+                Clear Filters
+            </button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tracking ID</th>
+                        <th>Complaint</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Department</th>
+                        <th>Submitted</th>
+                        <th>Image</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="complaintsTableBody">
+                    <tr>
+                        <td colspan="9" class="empty-state">
+                            Enter your admin key and connect the dashboard.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<!-- Edit complaint modal -->
+
+<div
+    id="editModal"
+    class="modal"
+    aria-hidden="true"
+>
+    <div class="modal-content">
+        <button
+            type="button"
+            class="close-btn"
+            onclick="closeEditModal()"
+            aria-label="Close"
+        >
+            &times;
+        </button>
+
+        <h2>Update Complaint</h2>
+
+        <p
+            class="modal-subtitle"
+            id="editTrackingId"
+        ></p>
+
+        <div
+            class="complaint-info"
+            id="selectedComplaintInfo"
+        ></div>
+
+        <form id="updateForm">
+            <input
+                type="hidden"
+                id="editComplaintId"
+            >
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="editStatus">Status</label>
+
+                    <select id="editStatus" required>
+                        <option value="OPEN">Open</option>
+                        <option value="VERIFIED">Verified</option>
+                        <option value="IN_PROGRESS">In progress</option>
+                        <option value="RESOLVED">Resolved</option>
+                        <option value="REJECTED">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editPriority">Priority</label>
+
+                    <select id="editPriority" required>
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="HIGH">High</option>
+                        <option value="CRITICAL">Critical</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="editDepartment">
+                        Assigned department
+                    </label>
+
+                    <select id="editDepartment">
+                        <option value="">Not assigned</option>
+                        <option value="Road Maintenance Department">
+                            Road Maintenance Department
+                        </option>
+                        <option value="Sanitation Department">
+                            Sanitation Department
+                        </option>
+                        <option value="Traffic Police Department">
+                            Traffic Police Department
+                        </option>
+                        <option value="Electrical Department">
+                            Electrical Department
+                        </option>
+                        <option value="Municipal Corporation">
+                            Municipal Corporation
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="editRemarks">Admin remarks</label>
+
+                    <textarea
+                        id="editRemarks"
+                        placeholder="Enter verification or resolution remarks"
+                    ></textarea>
+                </div>
+            </div>
+
+            <div id="updateMessage"></div>
+
+            <div class="modal-actions">
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeEditModal()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="saveButton"
+                >
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const API_BASE_URL =
+        "https://u1opaknhsf.execute-api.ap-south-1.amazonaws.com/prod";
+
+    const ADMIN_KEY_STORAGE = "roadAlertAdminKey";
+
+    let allComplaints = [];
+    let visibleComplaints = [];
+
+    const adminKeyInput = document.getElementById("adminKey");
+    const message = document.getElementById("message");
+    const tableBody = document.getElementById("complaintsTableBody");
+
+    const savedAdminKey =
+        sessionStorage.getItem(ADMIN_KEY_STORAGE);
+
+    if (savedAdminKey) {
+        adminKeyInput.value = savedAdminKey;
+        loadComplaints();
+    }
+
+    function escapeHtml(value) {
+        const element = document.createElement("div");
+        element.textContent = value ?? "";
+        return element.innerHTML;
+    }
+
+    function getAdminKey() {
+        return adminKeyInput.value.trim();
+    }
+
+    function showMessage(text, type = "") {
+        message.textContent = text;
+        message.className = type;
+    }
+
+    function showUpdateMessage(text, type = "") {
+        const updateMessage =
+            document.getElementById("updateMessage");
+
+        updateMessage.textContent = text;
+        updateMessage.className = type;
+    }
+
+    function formatDate(value) {
+        if (!value) {
+            return "Not available";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return value;
+        }
+
+        return date.toLocaleString("en-IN");
+    }
+
+    function normalizeStatus(value) {
+        return String(value || "OPEN").toUpperCase();
+    }
+
+    function normalizePriority(value) {
+        return String(value || "MEDIUM").toUpperCase();
+    }
+
+    function statusClass(status) {
+        return `status-${status
+            .toLowerCase()
+            .replaceAll("_", "-")}`;
+    }
+
+    function priorityClass(priority) {
+        return `priority-${priority.toLowerCase()}`;
+    }
+
+    async function parseResponse(response) {
+        const text = await response.text();
+
+        if (!text) {
+            return {};
+        }
+
+        let data;
+
+        try {
+            data = JSON.parse(text);
+        } catch {
+            return {
+                message: text
+            };
+        }
+
+        if (
+            data &&
+            typeof data.body === "string"
+        ) {
+            try {
+                data = JSON.parse(data.body);
+            } catch {
+                // Keep the original response when body is not JSON.
+            }
+        }
+
+        return data;
+    }
+
+    async function adminFetch(path, options = {}) {
+        const adminKey = getAdminKey();
+
+        if (!adminKey) {
+            throw new Error(
+                "Enter the admin API key first."
+            );
+        }
+
+        const response = await fetch(
+            `${API_BASE_URL}${path}`,
+            {
+                ...options,
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-admin-key": adminKey,
+                    ...(options.headers || {})
+                }
+            }
+        );
+
+        const data = await parseResponse(response);
+
+        if (!response.ok) {
+            throw new Error(
+                data.message ||
+                data.error ||
+                `Request failed with status ${response.status}`
+            );
+        }
+
+        return data;
+    }
+
+    async function connectAdmin() {
+        const adminKey = getAdminKey();
+
+        if (!adminKey) {
+            showMessage(
+                "Enter your admin API key.",
+                "error"
+            );
+            return;
+        }
+
+        sessionStorage.setItem(
+            ADMIN_KEY_STORAGE,
+            adminKey
+        );
+
+        await loadComplaints();
+    }
+
+    function logoutAdmin() {
+        sessionStorage.removeItem(
+            ADMIN_KEY_STORAGE
+        );
+
+        adminKeyInput.value = "";
+        allComplaints = [];
+        visibleComplaints = [];
+
+        updateStatistics([]);
+        renderComplaints([]);
+
+        showMessage(
+            "Admin key removed.",
+            "success"
+        );
+    }
+
+    async function loadComplaints() {
+        showMessage(
+            "Loading complaints..."
+        );
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="9" class="empty-state">
+                    Loading complaints...
+                </td>
+            </tr>
+        `;
+
+        try {
+            const data = await adminFetch(
+                "/admin/complaints"
+            );
+
+            let complaints = [];
+
+            if (Array.isArray(data)) {
+                complaints = data;
+            } else if (
+                Array.isArray(data.complaints)
+            ) {
+                complaints = data.complaints;
+            } else if (
+                Array.isArray(data.data)
+            ) {
+                complaints = data.data;
+            }
+
+            allComplaints = complaints;
+
+            sessionStorage.setItem(
+                ADMIN_KEY_STORAGE,
+                getAdminKey()
+            );
+
+            updateStatistics(allComplaints);
+            applyFilters();
+
+            showMessage(
+                `${allComplaints.length} complaint(s) loaded successfully.`,
+                "success"
+            );
+
+        } catch (error) {
+            console.error(error);
+
+            allComplaints = [];
+            visibleComplaints = [];
+
+            updateStatistics([]);
+            renderComplaints([]);
+
+            showMessage(
+                error.message,
+                "error"
+            );
+        }
+    }
+
+    function updateStatistics(complaints) {
+        const total = complaints.length;
+
+        const open = complaints.filter(
+            complaint =>
+                normalizeStatus(complaint.status) === "OPEN"
+        ).length;
+
+        const inProgress = complaints.filter(
+            complaint =>
+                normalizeStatus(complaint.status) ===
+                "IN_PROGRESS"
+        ).length;
+
+        const resolved = complaints.filter(
+            complaint =>
+                normalizeStatus(complaint.status) ===
+                "RESOLVED"
+        ).length;
+
+        const critical = complaints.filter(
+            complaint =>
+                normalizePriority(
+                    complaint.priority
+                ) === "CRITICAL"
+        ).length;
+
+        document.getElementById(
+            "totalCount"
+        ).textContent = total;
+
+        document.getElementById(
+            "openCount"
+        ).textContent = open;
+
+        document.getElementById(
+            "inProgressCount"
+        ).textContent = inProgress;
+
+        document.getElementById(
+            "resolvedCount"
+        ).textContent = resolved;
+
+        document.getElementById(
+            "criticalCount"
+        ).textContent = critical;
+    }
+
+    function applyFilters() {
+        const searchValue =
+            document
+                .getElementById("searchInput")
+                .value
+                .trim()
+                .toLowerCase();
+
+        const selectedStatus =
+            document.getElementById(
+                "statusFilter"
+            ).value;
+
+        const selectedPriority =
+            document.getElementById(
+                "priorityFilter"
+            ).value;
+
+        visibleComplaints =
+            allComplaints.filter(complaint => {
+                const searchableText = [
+                    complaint.tracking_id,
+                    complaint.complaint_type,
+                    complaint.location,
+                    complaint.description,
+                    complaint.full_name,
+                    complaint.assigned_department
+                ]
+                    .join(" ")
+                    .toLowerCase();
+
+                const matchesSearch =
+                    !searchValue ||
+                    searchableText.includes(searchValue);
+
+                const matchesStatus =
+                    !selectedStatus ||
+                    normalizeStatus(
+                        complaint.status
+                    ) === selectedStatus;
+
+                const matchesPriority =
+                    !selectedPriority ||
+                    normalizePriority(
+                        complaint.priority
+                    ) === selectedPriority;
+
+                return (
+                    matchesSearch &&
+                    matchesStatus &&
+                    matchesPriority
+                );
+            });
+
+        renderComplaints(
+            visibleComplaints
+        );
+    }
+
+    function clearFilters() {
+        document.getElementById(
+            "searchInput"
+        ).value = "";
+
+        document.getElementById(
+            "statusFilter"
+        ).value = "";
+
+        document.getElementById(
+            "priorityFilter"
+        ).value = "";
+
+        applyFilters();
+    }
+
+    function renderComplaints(complaints) {
+        if (!complaints.length) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="9" class="empty-state">
+                        No complaints found.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tableBody.innerHTML =
+            complaints
+                .map((complaint, index) => {
+                    const status =
+                        normalizeStatus(
+                            complaint.status
+                        );
+
+                    const priority =
+                        normalizePriority(
+                            complaint.priority
+                        );
+
+                    const imageHtml =
+                        complaint.image_url
+                            ? `
+                                <a
+                                    class="image-link"
+                                    href="${escapeHtml(
+                                        complaint.image_url
+                                    )}"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    View image
+                                </a>
+                              `
+                            : "No image";
+
+                    return `
+                        <tr>
+                            <td>
+                                <span class="tracking-id">
+                                    ${escapeHtml(
+                                        complaint.tracking_id ||
+                                        complaint.id
+                                    )}
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong>
+                                    ${escapeHtml(
+                                        complaint.complaint_type ||
+                                        "Unknown"
+                                    )}
+                                </strong>
+
+                                <br>
+
+                                ${escapeHtml(
+                                    complaint.description ||
+                                    ""
+                                )}
+                            </td>
+
+                            <td>
+                                ${escapeHtml(
+                                    complaint.location ||
+                                    "Not provided"
+                                )}
+                            </td>
+
+                            <td>
+                                <span class="badge ${statusClass(
+                                    status
+                                )}">
+                                    ${escapeHtml(
+                                        status.replaceAll(
+                                            "_",
+                                            " "
+                                        )
+                                    )}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="badge ${priorityClass(
+                                    priority
+                                )}">
+                                    ${escapeHtml(priority)}
+                                </span>
+                            </td>
+
+                            <td>
+                                ${escapeHtml(
+                                    complaint.assigned_department ||
+                                    "Not assigned"
+                                )}
+                            </td>
+
+                            <td>
+                                ${escapeHtml(
+                                    formatDate(
+                                        complaint.created_at
+                                    )
+                                )}
+                            </td>
+
+                            <td>
+                                ${imageHtml}
+                            </td>
+
+                            <td>
+                                <button
+                                    type="button"
+                                    class="edit-btn"
+                                    onclick="openEditModal(${index})"
+                                >
+                                    Update
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                })
+                .join("");
+    }
+
+    function openEditModal(index) {
+        const complaint =
+            visibleComplaints[index];
+
+        if (!complaint) {
+            return;
+        }
+
+        document.getElementById(
+            "editComplaintId"
+        ).value = complaint.id;
+
+        document.getElementById(
+            "editTrackingId"
+        ).textContent =
+            complaint.tracking_id ||
+            `Complaint #${complaint.id}`;
+
+        document.getElementById(
+            "editStatus"
+        ).value =
+            normalizeStatus(
+                complaint.status
+            );
+
+        document.getElementById(
+            "editPriority"
+        ).value =
+            normalizePriority(
+                complaint.priority
+            );
+
+        document.getElementById(
+            "editDepartment"
+        ).value =
+            complaint.assigned_department || "";
+
+        document.getElementById(
+            "editRemarks"
+        ).value =
+            complaint.admin_remarks || "";
+
+        document.getElementById(
+            "selectedComplaintInfo"
+        ).innerHTML = `
+            <p>
+                <strong>Citizen:</strong>
+                ${escapeHtml(
+                    complaint.full_name ||
+                    "Not provided"
+                )}
+            </p>
+
+            <p>
+                <strong>Complaint:</strong>
+                ${escapeHtml(
+                    complaint.complaint_type ||
+                    "Unknown"
+                )}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                ${escapeHtml(
+                    complaint.location ||
+                    "Not provided"
+                )}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                ${escapeHtml(
+                    complaint.description ||
+                    "Not provided"
+                )}
+            </p>
+        `;
+
+        showUpdateMessage("");
+
+        const modal =
+            document.getElementById(
+                "editModal"
+            );
+
+        modal.style.display = "block";
+        modal.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        document.body.style.overflow =
+            "hidden";
+    }
+
+    function closeEditModal() {
+        const modal =
+            document.getElementById(
+                "editModal"
+            );
+
+        modal.style.display = "none";
+        modal.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.body.style.overflow = "";
+    }
+
+    document
+        .getElementById("updateForm")
+        .addEventListener(
+            "submit",
+            async event => {
+                event.preventDefault();
+
+                const complaintId =
+                    document.getElementById(
+                        "editComplaintId"
+                    ).value;
+
+                const saveButton =
+                    document.getElementById(
+                        "saveButton"
+                    );
+
+                const requestBody = {
+                    status:
+                        document.getElementById(
+                            "editStatus"
+                        ).value,
+
+                    priority:
+                        document.getElementById(
+                            "editPriority"
+                        ).value,
+
+                    assigned_department:
+                        document.getElementById(
+                            "editDepartment"
+                        ).value,
+
+                    admin_remarks:
+                        document.getElementById(
+                            "editRemarks"
+                        ).value.trim()
+                };
+
+                saveButton.disabled = true;
+                saveButton.textContent =
+                    "Saving...";
+
+                showUpdateMessage(
+                    "Updating complaint..."
+                );
+
+                try {
+                    await adminFetch(
+                        `/admin/complaints/${complaintId}`,
+                        {
+                            method: "PATCH",
+                            body: JSON.stringify(
+                                requestBody
+                            )
+                        }
+                    );
+
+                    showUpdateMessage(
+                        "Complaint updated successfully.",
+                        "success"
+                    );
+
+                    await loadComplaints();
+
+                    setTimeout(
+                        closeEditModal,
+                        700
+                    );
+
+                } catch (error) {
+                    console.error(error);
+
+                    showUpdateMessage(
+                        error.message,
+                        "error"
+                    );
+
+                } finally {
+                    saveButton.disabled = false;
+                    saveButton.textContent =
+                        "Save Changes";
+                }
+            }
+        );
+
+    document
+        .getElementById("editModal")
+        .addEventListener(
+            "click",
+            event => {
+                if (
+                    event.target.id ===
+                    "editModal"
+                ) {
+                    closeEditModal();
+                }
+            }
+        );
+
+    document.addEventListener(
+        "keydown",
+        event => {
+            if (event.key === "Escape") {
+                closeEditModal();
+            }
+        }
+    );
+</script>
+
+</body>
+</html>
